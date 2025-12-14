@@ -1,0 +1,288 @@
+:root{
+  --bg: #14161a;
+  --panel: #1c1f25;
+  --panel2:#191c22;
+  --border:#2a2f3a;
+  --text:#e9ecf1;
+  --muted:#aab2c0;
+
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+  --chip:#2a2f3a;
+}
+
+/* Reset básico */
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Barra superior */
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 18px;
+  background:#7b1d1d; /* parecido a pkmn.help */
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.brand{
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.title{
+  opacity:.95;
+}
+
+/* Layout */
+.app{
+  display:grid;
+  grid-template-columns: 420px 1fr;
+  gap:16px;
+  padding:16px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.panel{
+  background: var(--panel);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:16px;
+}
+
+.panel h2{
+  margin:0 0 12px 0;
+  font-size:18px;
+}
+
+.left .pickers{
+  display:grid;
+  gap:14px;
+}
+
+.picker{
+  background: var(--panel2);
+  border:1px solid var(--border);
+  border-radius: 12px;
+  padding:12px;
+}
+.picker__label{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.type-grid{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap:10px;
+}
+
+/* Botones tipo (los usaremos en Etapa 4) */
+.type-btn{
+  border:1px solid rgba(255,255,255,.10);
+  border-radius: 10px;
+  padding:10px 10px;
+  font-weight:700;
+  cursor:pointer;
+  color:#fff;
+  background: #2a2f3a;
+  transition: transform .05s ease, filter .15s ease, outline .15s ease;
+  user-select:none;
+  text-align:center;
+}
+.type-btn:hover{ filter: brightness(1.08); }
+.type-btn:active{ transform: translateY(1px); }
+.type-btn.selected{
+  outline: 3px solid rgba(255,255,255,.85);
+  box-shadow:
+    0 0 0 2px rgba(0,0,0,.35),
+    0 0 18px rgba(255,255,255,.25);
+  transform: scale(1.05);
+}
+
+
+/* Controles */
+.controls{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
+.btn{
+  border:1px solid rgba(255,255,255,.14);
+  background:#2a2f3a;
+  color:var(--text);
+  border-radius:10px;
+  padding:10px 12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn.secondary{ opacity:.95; }
+.btn:hover{ filter:brightness(1.06); }
+
+/* Derecha */
+.right-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.chips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 10px;
+  border-radius: 999px;
+  font-weight:800;
+  font-size:12px;
+  border:1px solid rgba(255,255,255,.12);
+  background: var(--chip);
+  color:#fff;
+}
+.chip.neutral{ background:#2a2f3a; color: #e9ecf1; }
+
+.results{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:14px;
+}
+.card{
+  background: var(--panel2);
+  border:1px solid var(--border);
+  border-radius: 12px;
+  padding:12px;
+}
+.card__title{
+  font-weight:900;
+  margin-bottom:10px;
+  letter-spacing:.2px;
+}
+.rows{
+  display:grid;
+  gap:10px;
+}
+.row{
+  display:grid;
+  grid-template-columns: 140px 1fr;
+  gap:10px;
+  align-items:start;
+}
+.row__label{
+  font-size: 15px;
+  color: rgba(233,236,241,.88);
+  font-weight: 900;
+  letter-spacing: .3px;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  min-height: 32px;
+}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:7px 10px;
+  border-radius: 999px;
+  font-weight:900;
+  font-size:12px;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.14);
+  background:#2a2f3a;
+}
+
+/* Texto de ayuda */
+.hint{
+  margin-top:12px;
+  color: var(--muted);
+  font-size:12px;
+  line-height:1.35;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .app{ grid-template-columns: 1fr; }
+  .results{ grid-template-columns: 1fr; }
+}
+
+/* =========================
+   COLORES POR TIPO (18)
+   (Clases .type-xxxx)
+   ========================= */
+.type-normal  { background:#A8A77A; }
+.type-fire    { background:#EE8130; }
+.type-water   { background:#6390F0; }
+.type-electric{ background:#F7D02C; color:#1a1a1a; }
+.type-grass   { background:#7AC74C; }
+.type-ice     { background:#96D9D6; color:#1a1a1a; }
+.type-fighting{ background:#C22E28; }
+.type-poison  { background:#A33EA1; }
+.type-ground  { background:#E2BF65; color:#1a1a1a; }
+.type-flying  { background:#A98FF3; }
+.type-psychic { background:#F95587; }
+.type-bug     { background:#A6B91A; color:#1a1a1a; }
+.type-rock    { background:#B6A136; color:#1a1a1a; }
+.type-ghost   { background:#735797; }
+.type-dragon  { background:#6F35FC; }
+.type-dark    { background:#705746; }
+.type-steel   { background:#B7B7CE; color:#1a1a1a; }
+.type-fairy   { background:#D685AD; color:#1a1a1a; }
+
+/* Ocultar filas hasta que haya tipo elegido */
+.is-hidden {
+  display: none;
+}
+
+/* Hacer cada fila más clara: multiplicador arriba, tipos debajo */
+.row{
+  grid-template-columns: 1fr;   /* antes estaba en 2 columnas */
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.row:first-child{
+  border-top: none;
+  padding-top: 0;
+}
+
+/* El texto del multiplicador un poco más fuerte */
+.row__label{
+  font-size: 13px;
+  color: rgba(233,236,241,.85);
+  font-weight: 800;
+  letter-spacing: .2px;
+  padding-top: 0;
+}
+
+/* Tags más juntitas */
+.tags{
+  gap: 6px;
+  min-height: 0;
+}
+
+/* Y las filas más separadas entre sí (para distinguir secciones) */
+.rows{
+  gap: 14px;
+}
+
+/* Un solo grid un poco más amplio */
+.type-grid--big{
+  grid-template-columns: repeat(3, minmax(0,1fr));
+}
+@media (min-width: 520px){
+  .type-grid--big{
+    grid-template-columns: repeat(4, minmax(0,1fr));
+  }
+}

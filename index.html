@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Calculadora de Tipos Pokémon</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">Pkmn Calculator</div>
+    <div class="title">Calculadora de tipos de Pokémon</div>
+  </header>
+
+  <main class="app">
+    <!-- COLUMNA IZQUIERDA -->
+    <section class="panel left">
+      <h2>Elige los tipos</h2>
+
+      <div class="picker">
+  <div class="picker__label">Elige 1 o 2 tipos</div>
+  <div id="typeGrid" class="type-grid type-grid--big" aria-label="Seleccionar tipos">
+    <!-- Botones los crea JS -->
+  </div>
+</div>
+
+
+      <div class="controls">
+        <button id="btnClear" class="btn secondary" type="button">Limpiar</button>
+      </div>
+
+      <div class="hint">
+  * Puedes seleccionar hasta 2 tipos.
+</div>
+    </section>
+
+    <!-- COLUMNA DERECHA -->
+    <section class="panel right">
+      <div class="right-header">
+        <h2>Resumen</h2>
+        <div class="chips">
+          <span id="chipType1" class="chip neutral">Tipo 1: —</span>
+          <span id="chipType2" class="chip neutral">Tipo 2: —</span>
+        </div>
+      </div>
+
+      <div class="results">
+       <!-- SUFRE -->
+<article class="card">
+  <div class="card__title">SUFRE</div>
+
+  <div id="def-rows" class="rows is-hidden">
+    <div id="def-row-4" class="row">
+      <div class="row__label">4× por</div>
+      <div id="def-4" class="tags"></div>
+    </div>
+
+    <div id="def-row-2" class="row">
+      <div class="row__label">2× por</div>
+      <div id="def-2" class="tags"></div>
+    </div>
+
+    <div id="def-row-1" class="row">
+      <div class="row__label">1× por</div>
+      <div id="def-1" class="tags"></div>
+    </div>
+
+    <div id="def-row-05" class="row">
+      <div class="row__label">0,5× por</div>
+      <div id="def-05" class="tags"></div>
+    </div>
+
+    <div id="def-row-025" class="row">
+      <div class="row__label">0,25× por</div>
+      <div id="def-025" class="tags"></div>
+    </div>
+
+    <div id="def-row-0" class="row">
+      <div class="row__label">0× por</div>
+      <div id="def-0" class="tags"></div>
+    </div>
+  </div>
+</article>
+
+
+      <!-- ATACA -->
+<article class="card">
+  <div class="card__title">ATACA</div>
+
+  <div id="atk-rows" class="rows is-hidden">
+    <div id="atk-row-2" class="row">
+      <div class="row__label">2× a</div>
+      <div id="atk-2" class="tags"></div>
+    </div>
+
+    <div id="atk-row-1" class="row">
+      <div class="row__label">1× a</div>
+      <div id="atk-1" class="tags"></div>
+    </div>
+
+    <div id="atk-row-05" class="row">
+      <div class="row__label">0,5× a</div>
+      <div id="atk-05" class="tags"></div>
+    </div>
+
+    <div id="atk-row-0" class="row">
+      <div class="row__label">0× a</div>
+      <div id="atk-0" class="tags"></div>
+    </div>
+  </div>
+
+  <div class="hint">
+    * Solo se consideran ataques del tipo del Pokémon (STAB).
+  </div>
+</article>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
